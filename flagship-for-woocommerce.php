@@ -4,7 +4,7 @@
  * Plugin Name: FlagShip WooCommerce Shipping
  * Plugin URI: https://github.com/flagshipcompany/flagship-for-woocommerce
  * Description: An e-shipping courier solution that helps you shipping anything from Canada. Beautifully. To get started: 1) Click the "Activate" link to the left of this description, 2) <a href="https://smartship-ng.flagshipcompany.com/">Sign up for an FlagShip account</a> to get an API key, and 3) Go to settings page to fill basic shipping credentials
- * Version: 3.0.29
+ * Version: 3.0.30
  * Author: FlagShip Courier Solutions
  * Author URI: https://www.flagshipcompany.com
  * Requires at least: 4.6
@@ -57,8 +57,8 @@ add_action( 'before_woocommerce_init', function() {
 
 function display_tracking_details($order)
 {
-    $trackingNumber = reset(get_post_meta($order->id, 'flagship_shipping_shipment_tracking_number'));
-    $courierName = reset(get_post_meta($order->id, 'flagship_shipping_courier_name'));
+    $trackingNumber = get_post_meta($order->id, 'flagship_shipping_shipment_tracking_number', true);
+    $courierName = get_post_meta($order->id, 'flagship_shipping_courier_name', true);
 
     $url = "https://www.flagshipcompany.com/log-in/";
     if (strcasecmp($courierName, "purolator") == 0) {
